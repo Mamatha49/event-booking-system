@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Event</title>
+</head>
+<body>
+
+    <h1>Create a New Event</h1>
+
+    <form method="POST">
+
+        <label>Event Name:</label><br>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter event name"
+            required
+        >
+        <br><br>
+
+        <label>Total Seat Capacity:</label><br>
+        <input
+            type="number"
+            name="capacity"
+            min="1"
+            placeholder="Enter number of seats"
+            required
+        >
+        <br><br>
+
+        <button type="submit">Create Event</button>
+
+    </form>
+
+    <p>{{ message }}</p>
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
+

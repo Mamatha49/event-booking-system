@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+</head>
+<body>
+
+    <h1>My Bookings</h1>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <h2>Booking ID: {{ booking[0] }}</h2>
+
+            <p>Event Name: {{ booking[1] }}</p>
+
+            <p>Number of Seats: {{ booking[2] }}</p>
+
+            <p>Status: {{ booking[3] }}</p>
+
+            <p>Booking Date: {{ booking[4] }}</p>
+
+            {% if booking[3] == 'confirmed' %}
+
+                <form method="POST"
+                      action="/cancel-booking/{{ booking[0] }}">
+
+                    <button type="submit">
+                        Cancel Booking
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not booked any events yet.</p>
+
+    {% endif %}
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

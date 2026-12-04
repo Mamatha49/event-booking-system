@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Events</title>
+</head>
+<body>
+
+    <h1>Available Events</h1>
+
+    {% if events %}
+
+        {% for event in events %}
+
+            <h2>{{ event[1] }}</h2>
+
+            <p>Total Seats: {{ event[2] }}</p>
+
+            <p>
+                Available Seats:
+                {{ event[2] - event[3] - event[4] }}
+            </p>
+
+            {% if event[2] - event[3] - event[4] > 0 %}
+
+                <form method="POST" action="/hold/{{ event[0] }}">
+
+                    <label>Number of Seats:</label>
+
+                    <input
+                        type="number"
+                        name="seats"
+                        min="1"
+                        max="{{ event[2] - event[3] - event[4] }}"
+                        required
+                    >
+
+                    <button type="submit">Reserve Seats</button>
+
+                </form>
+
+            {% else %}
+
+                <p>Sorry! No seats available.</p>
+
+            {% endif %}
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No events available yet.</p>
+
+    {% endif %}
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
